@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Try Python in your browser with Phronesis.">
+    <title>Python Playground — Phronesis</title>
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+    <script type="module" src="../assets/js/site-header.js"></script>
+    <script type="module" src="./playground.js"></script>
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <main class="page-content playground-page">
+      <p class="eyebrow">Python playground</p>
+      <h1>Try some Python.</h1>
+      <label class="field-label" for="code">Your code</label>
+      <textarea id="code" rows="8" spellcheck="false">print("Hello from Python")</textarea>
+      <button class="button-link" id="run" type="button">Run code</button>
+      <h2>Output</h2>
+      <pre id="output" aria-live="polite">Your output will appear here.</pre>
+    </main>
+  </body>
+</html>
