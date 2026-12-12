@@ -147,8 +147,36 @@ h1 span {
   background: #20543d;
 }
 
-.playground-page textarea,
-.playground-page pre {
+.button-link:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.playground-page select {
+  display: block;
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #ccd5cc;
+  border-radius: 0.45rem;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+.editor-preferences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.runtime-status {
+  min-height: 1.5em;
+  margin: 0.25rem 0 1rem;
+  color: var(--color-muted);
+}
+
+.playground-page pre#output {
   display: block;
   width: 100%;
   margin: 0 0 1rem;
@@ -159,8 +187,25 @@ h1 span {
   font: 0.95rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
-.playground-page textarea {
-  resize: vertical;
+.playground-page .ace-code-editor {
+  width: 100%;
+  height: min(42rem, 72vh);
+  min-height: 20rem;
+  max-height: 72vh;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 1px solid #ccd5cc;
+  border-radius: 0.45rem;
+}
+
+.playground-page .ace-code-editor:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgb(45 106 79 / 18%);
+}
+
+.playground-page .ace-code-editor .ace_gutter {
+  background: #f0f2ef;
 }
 
 .playground-page h3 {
@@ -168,9 +213,9 @@ h1 span {
   font-size: 1.1rem;
 }
 
-.playground-page pre {
+.playground-page pre#output {
   min-height: 3.5rem;
-  overflow-x: auto;
+  overflow: auto;
   white-space: pre-wrap;
 }
 
@@ -181,6 +226,11 @@ h1 span {
 }
 
 @media (max-width: 38rem) {
+  .editor-preferences {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
   .site-header-inner {
     min-height: 4rem;
     flex-wrap: wrap;

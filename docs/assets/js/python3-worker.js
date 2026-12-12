@@ -5,7 +5,7 @@ const pyodideBase = new URL("../../public/vendor/pyodide/", import.meta.url)
 let pyodide;
 const queuedCode = [];
 
-async function runPython(code) {
+async function runPython({ code, requestId }) {
     let output = "";
 
     pyodide.setStdout({
@@ -21,21 +21,29 @@ async function runPython(code) {
             output += String(result);
         }
 
-        self.postMessage({ type: "result", output: output || "(No output)" });
+        self.postMessage({
+            type: "result",
+            requestId,
+            output: output || "(No output)",
+        });
     } catch (error) {
-        self.postMessage({ type: "result", error: String(error) });
+        self.postMessage({ type: "result", requestId, error: String(error) });
     }
 }
 
-self.onmessage = ({ data: code }) => {
+self.onmessage = ({ data }) => {
+    if (data.type !== "run") {
+        return;
+    }
+
     if (pyodide) {
-        runPython(code);
+        runPython(data);
     } else {
-        queuedCode.push(code);
+        queuedCode.push(data);
     }
 };
 
-self.postMessage({ type: "status", message: "Loading Python runtime…" });
+self.postMessage({ type: "status", message: "Loading Python3 runtime…" });
 
 try {
     pyodide = await loadPyodide({ indexURL: pyodideBase });

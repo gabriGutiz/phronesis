@@ -1,96 +1,187 @@
-const codeInput = document.querySelector("#code");
+import { languages, loadExecutor } from "./executors/index.js";
+
+const languageSelect = document.querySelector("#language");
+const languageStatus = document.querySelector("#language-status");
+const keybindingSelect = document.querySelector("#keybinding");
+const themeSelect = document.querySelector("#editor-theme");
+const editorContainer = document.querySelector("#code-editor");
 const runButton = document.querySelector("#run");
 const output = document.querySelector("#output");
-let worker;
-let workerReady = false;
-let pendingCode = null;
-let startupTimeout;
 
-function resetWorker(message) {
-    clearTimeout(startupTimeout);
-    worker?.terminate();
-    worker = undefined;
-    workerReady = false;
-    pendingCode = null;
-    output.textContent = message;
-    runButton.disabled = false;
+const aceModeByLanguage = {
+    cpp: "c_cpp",
+    java: "java",
+    python3: "python",
+    python: "python",
+    javascript: "javascript",
+    typescript: "typescript",
+    csharp: "csharp",
+    c: "c_cpp",
+    go: "golang",
+    kotlin: "kotlin",
+    swift: "swift",
+    rust: "rust",
+    ruby: "ruby",
+    php: "php",
+    dart: "dart",
+    scala: "scala",
+    elixir: "elixir",
+    erlang: "erlang",
+    racket: "scheme",
+};
+
+const aceKeybindingById = {
+    default: null,
+    vscode: "ace/keyboard/vscode",
+    vim: "ace/keyboard/vim",
+    sublime: "ace/keyboard/sublime",
+    emacs: "ace/keyboard/emacs",
+};
+
+function initializeAceEditor() {
+    if (!window.ace) {
+        return undefined;
+    }
+
+    const aceBase = new URL("../public/vendor/ace/", import.meta.url).href;
+    window.ace.config.set("basePath", aceBase);
+    window.ace.config.set("workerPath", aceBase);
+
+    const editor = window.ace.edit(editorContainer);
+    editor.setTheme(`ace/theme/${themeSelect.value}`);
+    editor.session.setMode("ace/mode/python");
+    editor.session.setUseWorker(false);
+    editor.setKeyboardHandler(aceKeybindingById[keybindingSelect.value]);
+    editor.setOptions({
+        fontSize: "15px",
+        highlightActiveLine: true,
+        showGutter: true,
+        showPrintMargin: false,
+        tabSize: 4,
+        useSoftTabs: true,
+        wrap: false,
+    });
+    editor.setValue('print("Hello from Python")', -1);
+
+    return editor;
 }
 
-function runPendingCode() {
-    if (!workerReady || pendingCode === null) {
+const editor = initializeAceEditor();
+let selectionVersion = 0;
+let selectedLanguage;
+let selectedExecutor;
+let runtimeReady = false;
+
+async function selectLanguage() {
+    if (!editor) {
+        runButton.disabled = true;
+        languageStatus.textContent = "Ace could not be loaded.";
+        output.textContent = "The code editor is unavailable.";
         return;
     }
 
-    output.textContent = "Running…";
-    worker.postMessage(pendingCode);
-    pendingCode = null;
-}
+    const version = ++selectionVersion;
+    const language = languages.find(({ id }) => id === languageSelect.value);
 
-function startWorker() {
-    worker = new Worker(
-        new URL("../assets/js/python-worker.js", import.meta.url),
-        {
-            type: "module",
-        },
-    );
-
-    worker.onmessage = ({ data }) => {
-        if (data.type === "status") {
-            output.textContent = data.message;
-            return;
-        }
-
-        if (data.type === "ready") {
-            clearTimeout(startupTimeout);
-            workerReady = true;
-            if (pendingCode === null) {
-                output.textContent = "Python runtime ready.";
-                runButton.disabled = false;
-            } else {
-                runPendingCode();
-            }
-            return;
-        }
-
-        if (data.type === "load-error") {
-            resetWorker(`Could not start Python:\n${data.error}`);
-            return;
-        }
-
-        if (data.type === "result") {
-            output.textContent = data.error ?? data.output;
-            runButton.disabled = false;
-        }
-    };
-
-    worker.onerror = (error) => {
-        resetWorker(
-            `Python worker error: ${error.message || "could not be loaded"}`,
-        );
-    };
-
-    startupTimeout = setTimeout(() => {
-        resetWorker(
-            "Python took too long to start. Check the network and reload the page to try again.",
-        );
-    }, 60000);
-}
-
-runButton.addEventListener("click", () => {
-    pendingCode = codeInput.value;
+    selectedLanguage = language;
+    selectedExecutor = undefined;
+    runtimeReady = false;
     runButton.disabled = true;
+    output.textContent = "Select Run to execute your code.";
 
-    if (workerReady) {
-        runPendingCode();
+    if (!language) {
+        languageStatus.textContent = "Choose a language to continue.";
         return;
     }
 
-    output.textContent = "Loading Python runtime…";
-    if (!worker) {
-        startWorker();
+    if (editor) {
+        editor.session.setMode(`ace/mode/${aceModeByLanguage[language.id]}`);
+    }
+
+    languageStatus.textContent = `Preparing ${language.label}…`;
+
+    try {
+        const executor = await loadExecutor(language.id);
+        if (version !== selectionVersion) {
+            return;
+        }
+
+        if (!executor.available) {
+            const message = `${language.label} is not available yet. Choose Python3 to run code.`;
+            languageStatus.textContent = message;
+            output.textContent = message;
+            return;
+        }
+
+        selectedExecutor = executor;
+        languageStatus.textContent = `Loading ${language.label} runtime…`;
+
+        await executor.loadRuntime({
+            onStatus: (message) => {
+                if (version === selectionVersion) {
+                    languageStatus.textContent = message;
+                }
+            },
+        });
+
+        if (version !== selectionVersion) {
+            return;
+        }
+
+        runtimeReady = true;
+        languageStatus.textContent = `${language.label} runtime ready.`;
+        runButton.disabled = false;
+    } catch (error) {
+        if (version !== selectionVersion) {
+            return;
+        }
+
+        selectedExecutor = undefined;
+        languageStatus.textContent = `Could not load ${language.label}: ${error.message}`;
+        output.textContent = error.message;
+    }
+}
+
+languageSelect.addEventListener("change", selectLanguage);
+
+themeSelect.addEventListener("change", () => {
+    editor?.setTheme(`ace/theme/${themeSelect.value}`);
+});
+
+keybindingSelect.addEventListener("change", () => {
+    editor?.setKeyboardHandler(aceKeybindingById[keybindingSelect.value] ?? null);
+});
+
+runButton.addEventListener("click", async () => {
+    if (!editor || !selectedExecutor || !runtimeReady) {
+        return;
+    }
+
+    const version = selectionVersion;
+    runButton.disabled = true;
+    languageStatus.textContent = `Running ${selectedLanguage.label}…`;
+    output.textContent = "Running…";
+
+    try {
+        const result = await selectedExecutor.execute(editor.getValue());
+        if (version !== selectionVersion) {
+            return;
+        }
+
+        output.textContent = result.error ?? result.output ?? "(No output)";
+        languageStatus.textContent = `${selectedLanguage.label} finished.`;
+    } catch (error) {
+        if (version !== selectionVersion) {
+            return;
+        }
+
+        output.textContent = error.message;
+        languageStatus.textContent = `${selectedLanguage.label} execution failed.`;
+    } finally {
+        if (version === selectionVersion) {
+            runButton.disabled = !runtimeReady;
+        }
     }
 });
 
-runButton.disabled = true;
-output.textContent = "Loading Python runtime…";
-startWorker();
+selectLanguage();
