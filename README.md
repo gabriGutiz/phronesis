@@ -7,3 +7,11 @@ A client-side only free learn-by-doing coding platform.
 The site content is in the folder [docs/](./docs), *Github does not allow using any folder to serve the site besides root and docs*.
 
 The playground language adapters are in `docs/playground/executors/`. Each adapter exports `loadRuntime()` and `execute(code)`. Python3 uses Pyodide; Python (unversioned) and the other languages currently show an unavailable message until their runtimes are added.
+
+## ToDos
+
+- [ ] Remember users preferences on editor (theme and keybindings and language) - local storage
+- [ ] Remember user theme - local storage
+- [ ] Add Problems page for ./docs/public/problems
+- [ ] Add chapters with multiple problems about a topic - like: write you own string.h in C.
+- [ ] Add search by tags - how client side will know existing tags

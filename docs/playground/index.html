@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Write and run code with Phronesis.">
     <title>Code Playground — Phronesis</title>
-    <link rel="stylesheet" href="../assets/css/site.css?v=editor-sizing-2">
+    <script src="../assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="../assets/css/site.css?v=dark-theme-2">
     <script defer src="../public/vendor/alpine/alpine.min.js"></script>
     <script src="../public/vendor/ace/ace.js"></script>
     <script type="module" src="../assets/js/site-header.js"></script>
@@ -17,44 +18,47 @@
     <main class="page-content playground-page">
       <p class="eyebrow">Playground</p>
       <h1>Write and run code.</h1>
-      <label class="field-label" for="language">Language</label>
-      <select id="language" name="language">
-        <option value="cpp">C++</option>
-        <option value="java">Java</option>
-        <option value="python3" selected>Python3</option>
-        <option value="python">Python</option>
-        <option value="javascript">JavaScript</option>
-        <option value="typescript">TypeScript</option>
-        <option value="csharp">C#</option>
-        <option value="c">C</option>
-        <option value="go">Go</option>
-        <option value="kotlin">Kotlin</option>
-        <option value="swift">Swift</option>
-        <option value="rust">Rust</option>
-        <option value="ruby">Ruby</option>
-        <option value="php">PHP</option>
-        <option value="dart">Dart</option>
-        <option value="scala">Scala</option>
-        <option value="elixir">Elixir</option>
-        <option value="erlang">Erlang</option>
-        <option value="racket">Racket</option>
-      </select>
-      <p id="language-status" class="runtime-status" role="status" aria-live="polite">Loading Python3 runtime…</p>
-      <div class="editor-preferences">
-        <div>
-          <label class="field-label" for="keybinding">Keybindings</label>
+      <div class="editor-toolbar" role="group" aria-label="Editor preferences">
+        <span class="editor-toolbar-title">Code</span>
+        <label class="editor-toolbar-control" for="language">
+          <span>Language</span>
+          <select id="language" name="language">
+            <option value="cpp">C++</option>
+            <option value="java">Java</option>
+            <option value="python3" selected>Python3</option>
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="csharp">C#</option>
+            <option value="c">C</option>
+            <option value="go">Go</option>
+            <option value="kotlin">Kotlin</option>
+            <option value="swift">Swift</option>
+            <option value="rust">Rust</option>
+            <option value="ruby">Ruby</option>
+            <option value="php">PHP</option>
+            <option value="dart">Dart</option>
+            <option value="scala">Scala</option>
+            <option value="elixir">Elixir</option>
+            <option value="erlang">Erlang</option>
+            <option value="racket">Racket</option>
+          </select>
+        </label>
+        <label class="editor-toolbar-control" for="keybinding">
+          <span>Keys</span>
           <select id="keybinding" name="keybinding">
-            <option value="default" selected>Ace default</option>
+            <option value="default" selected>Ace</option>
             <option value="vscode">VS Code</option>
             <option value="vim">Vim</option>
-            <option value="sublime">Sublime Text</option>
+            <option value="sublime">Sublime</option>
             <option value="emacs">Emacs</option>
           </select>
-        </div>
-        <div>
-          <label class="field-label" for="editor-theme">Editor theme</label>
+        </label>
+        <label class="editor-toolbar-control" for="editor-theme">
+          <span>Theme</span>
           <select id="editor-theme" name="editor-theme">
-            <option value="tomorrow" selected>Tomorrow</option>
+            <option value="site" selected>Site</option>
+            <option value="tomorrow">Tomorrow</option>
             <option value="tomorrow_night">Tomorrow Night</option>
             <option value="tomorrow_night_blue">Tomorrow Night Blue</option>
             <option value="tomorrow_night_bright">Tomorrow Night Bright</option>
@@ -81,9 +85,9 @@
             <option value="clouds">Clouds</option>
             <option value="chaos">Chaos</option>
           </select>
-        </div>
+        </label>
+        <span id="language-status" class="editor-toolbar-status" role="status" aria-live="polite">Loading Python3 runtime…</span>
       </div>
-      <p class="field-label">Your code</p>
       <div id="code-editor" class="ace-code-editor" aria-label="Code editor"></div>
       <button class="button-link" id="run" type="button">Run code</button>
       <h2>Output</h2>

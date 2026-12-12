@@ -38,6 +38,20 @@ const aceKeybindingById = {
     emacs: "ace/keyboard/emacs",
 };
 
+function getSelectedAceTheme() {
+    if (themeSelect.value === "site") {
+        return document.documentElement.dataset.theme === "dark"
+            ? "ace/theme/tomorrow_night"
+            : "ace/theme/tomorrow";
+    }
+
+    return `ace/theme/${themeSelect.value}`;
+}
+
+function applyKeybinding() {
+    editor.setKeyboardHandler(aceKeybindingById[keybindingSelect.value] ?? null);
+}
+
 function initializeAceEditor() {
     if (!window.ace) {
         return undefined;
@@ -48,10 +62,10 @@ function initializeAceEditor() {
     window.ace.config.set("workerPath", aceBase);
 
     const editor = window.ace.edit(editorContainer);
-    editor.setTheme(`ace/theme/${themeSelect.value}`);
+    editor.setTheme(getSelectedAceTheme());
     editor.session.setMode("ace/mode/python");
     editor.session.setUseWorker(false);
-    editor.setKeyboardHandler(aceKeybindingById[keybindingSelect.value]);
+    editor.setKeyboardHandler(aceKeybindingById[keybindingSelect.value] ?? null);
     editor.setOptions({
         fontSize: "15px",
         highlightActiveLine: true,
@@ -145,11 +159,19 @@ async function selectLanguage() {
 languageSelect.addEventListener("change", selectLanguage);
 
 themeSelect.addEventListener("change", () => {
-    editor?.setTheme(`ace/theme/${themeSelect.value}`);
+    editor?.setTheme(getSelectedAceTheme());
 });
 
 keybindingSelect.addEventListener("change", () => {
-    editor?.setKeyboardHandler(aceKeybindingById[keybindingSelect.value] ?? null);
+    if (editor) {
+        applyKeybinding();
+    }
+});
+
+document.addEventListener("phronesis-theme-change", () => {
+    if (themeSelect.value === "site") {
+        editor?.setTheme(getSelectedAceTheme());
+    }
 });
 
 runButton.addEventListener("click", async () => {

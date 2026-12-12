@@ -1,13 +1,39 @@
 :root {
   color-scheme: light;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #20251f;
-  background: #fbfcfa;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --color-accent: #2d6a4f;
+  color: var(--color-text);
+  background: var(--color-page);
+  --color-page: #fbfcfa;
+  --color-surface: #fff;
+  --color-toolbar: #f1f3f1;
+  --color-text: #20251f;
   --color-muted: #5e675f;
+  --color-border: #e3e8e2;
+  --color-control-border: #ccd5cc;
+  --color-accent: #2d6a4f;
+  --color-accent-hover: #20543d;
+  --color-button-text: #fff;
+  --color-editor-gutter: #f0f2ef;
+  --color-focus-ring: rgb(45 106 79 / 18%);
   --content-width: 48rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #111713;
+  --color-surface: #1a211d;
+  --color-toolbar: #222b25;
+  --color-text: #e5eee7;
+  --color-muted: #a5b2a8;
+  --color-border: #354239;
+  --color-control-border: #48574c;
+  --color-accent: #89d9a7;
+  --color-accent-hover: #337b50;
+  --color-button-text: #f5fff7;
+  --color-editor-gutter: #202923;
+  --color-focus-ring: rgb(137 217 167 / 25%);
 }
 
 * {
@@ -17,6 +43,8 @@
 body {
   margin: 0;
   min-width: 320px;
+  color: var(--color-text);
+  background: var(--color-page);
 }
 
 site-header {
@@ -31,8 +59,8 @@ a {
 }
 
 .site-header {
-  border-bottom: 1px solid #e3e8e2;
-  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
 .site-header-inner {
@@ -43,6 +71,12 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+}
+
+.site-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
 
 .site-brand {
@@ -75,14 +109,43 @@ a {
   }
 }
 
-.menu-toggle {
+.menu-toggle,
+.theme-toggle {
   display: none;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #ccd5cc;
+  border: 1px solid var(--color-control-border);
   border-radius: 0.4rem;
-  color: inherit;
-  background: #fff;
+  color: var(--color-text);
+  background: var(--color-surface);
   font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  padding: 0.45rem;
+}
+
+.theme-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon-sun,
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: block;
 }
 
 .page-content {
@@ -93,8 +156,13 @@ a {
   scroll-margin-top: 4.5rem;
 }
 
+.page-content.playground-page {
+  --content-width: 76rem;
+  padding-top: 3rem;
+}
+
 .page-content + .page-content {
-  border-top: 1px solid #e3e8e2;
+  border-top: 1px solid var(--color-border);
 }
 
 .home-page {
@@ -134,7 +202,7 @@ h1 span {
   padding: 0.7rem 1rem;
   border: 0;
   border-radius: 0.45rem;
-  color: #fff;
+  color: var(--color-button-text);
   background: var(--color-accent);
   font: inherit;
   font-weight: 650;
@@ -144,7 +212,7 @@ h1 span {
 
 .button-link:hover,
 .button-link:focus-visible {
-  background: #20543d;
+  background: var(--color-accent-hover);
 }
 
 .button-link:disabled {
@@ -157,17 +225,65 @@ h1 span {
   width: 100%;
   margin: 0 0 1rem;
   padding: 0.7rem 0.8rem;
-  border: 1px solid #ccd5cc;
+  border: 1px solid var(--color-control-border);
   border-radius: 0.45rem;
   color: inherit;
-  background: #fff;
+  background: var(--color-surface);
   font: inherit;
 }
 
-.editor-preferences {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--color-toolbar);
+}
+
+.editor-toolbar-title {
+  margin-right: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.editor-toolbar-control {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.playground-page .editor-toolbar select {
+  width: auto;
+  min-width: 7.5rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0.35rem 0.55rem;
+  border-color: var(--color-control-border);
+  background-color: var(--color-surface);
+  font-size: 0.85rem;
+}
+
+.playground-page #language {
+  min-width: 9rem;
+}
+
+.editor-toolbar-status {
+  min-width: 0;
+  max-width: 19rem;
+  margin: 0 0 0 auto;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  text-align: right;
 }
 
 .runtime-status {
@@ -181,9 +297,10 @@ h1 span {
   width: 100%;
   margin: 0 0 1rem;
   padding: 1rem;
-  border: 1px solid #ccd5cc;
+  border: 1px solid var(--color-control-border);
   border-radius: 0.45rem;
-  background: #fff;
+  color: var(--color-text);
+  background: var(--color-surface);
   font: 0.95rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
@@ -195,17 +312,17 @@ h1 span {
   margin: 0 0 1rem;
   overflow: hidden;
   overscroll-behavior: contain;
-  border: 1px solid #ccd5cc;
-  border-radius: 0.45rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: 0 0 0.45rem 0.45rem;
 }
 
 .playground-page .ace-code-editor:focus-within {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px rgb(45 106 79 / 18%);
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
 }
 
 .playground-page .ace-code-editor .ace_gutter {
-  background: #f0f2ef;
+  background: var(--color-editor-gutter);
 }
 
 .playground-page h3 {
@@ -226,9 +343,29 @@ h1 span {
 }
 
 @media (max-width: 38rem) {
-  .editor-preferences {
-    grid-template-columns: 1fr;
-    gap: 0;
+  .editor-toolbar {
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .editor-toolbar-title,
+  .editor-toolbar-status {
+    flex-basis: 100%;
+  }
+
+  .editor-toolbar-control {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .playground-page .editor-toolbar select {
+    width: min(70%, 18rem);
+  }
+
+  .editor-toolbar-status {
+    margin-left: 0;
+    max-width: none;
+    text-align: left;
   }
 
   .site-header-inner {
@@ -237,11 +374,24 @@ h1 span {
     padding: 0.75rem 0;
   }
 
+  .site-header-tools {
+    flex: 1;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
   .menu-toggle {
     display: inline-block;
+    order: 1;
+  }
+
+  .theme-toggle {
+    order: 2;
   }
 
   .site-nav {
+    order: 3;
     flex-basis: 100%;
     align-items: flex-start;
     flex-direction: column;
