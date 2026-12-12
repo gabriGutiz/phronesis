@@ -1,7 +1,6 @@
 import { loadPyodide } from "../../public/vendor/pyodide/pyodide.mjs";
 
-const pyodideBase = new URL("../../public/vendor/pyodide/", import.meta.url)
-    .href;
+const pyodideBase = new URL("../../public/vendor/pyodide/", import.meta.url).href;
 let pyodide;
 const queuedCode = [];
 

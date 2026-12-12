@@ -7,6 +7,40 @@ const themeSelect = document.querySelector("#editor-theme");
 const editorContainer = document.querySelector("#code-editor");
 const runButton = document.querySelector("#run");
 const output = document.querySelector("#output");
+const preferencesStorageKey = "phronesis-playground-preferences";
+
+function readPreferences() {
+    try {
+        const preferences = JSON.parse(localStorage.getItem(preferencesStorageKey));
+        return preferences && typeof preferences === "object" ? preferences : {};
+    } catch {
+        return {};
+    }
+}
+
+function restoreSelectValue(select, value) {
+    if (typeof value === "string" && [...select.options].some((option) => option.value === value)) {
+        select.value = value;
+    }
+}
+
+function savePreferences() {
+    try {
+        localStorage.setItem(preferencesStorageKey, JSON.stringify({
+            language: languageSelect.value,
+            keybinding: keybindingSelect.value,
+            editorTheme: themeSelect.value,
+            code: editor?.getValue() ?? "",
+        }));
+    } catch {
+        // The current settings still work for this page if storage is unavailable.
+    }
+}
+
+const savedPreferences = readPreferences();
+restoreSelectValue(languageSelect, savedPreferences.language);
+restoreSelectValue(keybindingSelect, savedPreferences.keybinding);
+restoreSelectValue(themeSelect, savedPreferences.editorTheme);
 
 const aceModeByLanguage = {
     cpp: "c_cpp",
@@ -75,12 +109,20 @@ function initializeAceEditor() {
         useSoftTabs: true,
         wrap: false,
     });
-    editor.setValue('print("Hello from Python")', -1);
+    const initialCode = typeof savedPreferences.code === "string"
+        ? savedPreferences.code
+        : 'print("Hello from Python")';
+    editor.setValue(initialCode, -1);
 
     return editor;
 }
 
 const editor = initializeAceEditor();
+let preferencesSaveTimer;
+editor?.session.on("change", () => {
+    clearTimeout(preferencesSaveTimer);
+    preferencesSaveTimer = setTimeout(savePreferences, 300);
+});
 let selectionVersion = 0;
 let selectedLanguage;
 let selectedExecutor;
@@ -156,13 +198,18 @@ async function selectLanguage() {
     }
 }
 
-languageSelect.addEventListener("change", selectLanguage);
+languageSelect.addEventListener("change", () => {
+    savePreferences();
+    selectLanguage();
+});
 
 themeSelect.addEventListener("change", () => {
+    savePreferences();
     editor?.setTheme(getSelectedAceTheme());
 });
 
 keybindingSelect.addEventListener("change", () => {
+    savePreferences();
     if (editor) {
         applyKeybinding();
     }
