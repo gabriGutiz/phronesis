@@ -10,8 +10,8 @@ The playground language adapters are in `docs/playground/executors/`. Each adapt
 
 ## ToDos
 
-- [ ] Remember users preferences on editor (theme and keybindings and language) - local storage
-- [ ] Remember user theme - local storage
-- [ ] Add Problems page for ./docs/public/problems
+- [x] Remember users preferences on editor (theme and keybindings and language) - local storage
+- [x] Remember user theme - local storage
+- [x] Add Problems page for ./docs/public/problems
 - [ ] Add chapters with multiple problems about a topic - like: write you own string.h in C.
 - [ ] Add search by tags - how client side will know existing tags

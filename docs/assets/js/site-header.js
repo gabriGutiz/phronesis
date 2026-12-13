@@ -2,6 +2,7 @@ const siteBase = new URL("../../", import.meta.url);
 
 const pages = [
     ["Home", ""],
+    ["Problems", "problems/"],
     ["Playground", "playground/"],
     ["About", "about/"],
     ["Who am I?", "who-am-i/"],

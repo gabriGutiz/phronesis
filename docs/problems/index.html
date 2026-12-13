@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find coding problems by topic and language.">
+    <title>Problems — Phronesis</title>
+    <script src="../assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="../assets/css/site.css?v=problems-1">
+    <script defer src="../public/vendor/alpinejs/alpine.min.js"></script>
+    <script type="module" src="../assets/js/site-header.js"></script>
+    <script type="module" src="./problems.js"></script>
+  </head>
+  <body>
+    <site-header></site-header>
+
+    <main class="page-content problems-page">
+      <p class="eyebrow">Practice</p>
+      <h1>Problems</h1>
+      <p class="lead">Find a coding problem by topic or programming language.</p>
+
+      <section class="problem-filters" aria-label="Filter problems">
+        <label class="problem-filter" for="tag-filter">
+          Tag
+          <select id="tag-filter" name="tag">
+            <option value="">All tags</option>
+          </select>
+        </label>
+        <label class="problem-filter" for="language-filter">
+          Language
+          <select id="language-filter" name="language">
+            <option value="">All languages</option>
+          </select>
+        </label>
+      </section>
+
+      <p class="problem-results-count" id="problem-results-count" aria-live="polite"></p>
+      <p class="problem-error" id="problem-error" role="alert" hidden></p>
+      <ul class="problem-list" id="problem-list" aria-label="Coding problems"></ul>
+      <p class="problem-empty" id="problem-empty" hidden>No problems match these filters.</p>
+    </main>
+  </body>
+</html>
