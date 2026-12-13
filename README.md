@@ -13,12 +13,19 @@ The playground language adapters are in `docs/playground/executors/`. Each adapt
 - [x] Remember users preferences on editor (theme and keybindings and language) - local storage
 - [x] Remember user theme - local storage
 - [x] Add Problems page for ./docs/public/problems
+- [x] Make problem view full screen
+- [x] Fix test-1.py bug and transform print to json
+- [ ] Add github link button on header
+- [ ] Save index.json to localStorage
+- [ ] Button colors in dark mode is too bright
+- [ ] Run and validate buttons on problem page must be only icons (on hover show action)
+- [ ] Theme and keybindings are not changeable in problem page
+- [ ] On playground page, make code area a little smaller
+- [ ] On playground page, make run button to be an icon and on top of code editor
+
 - [ ] Add chapters with multiple problems about a topic - like: write you own string.h in C.
 - [ ] Add search by tags - how client side will know existing tags
-- [ ] Implement clues
-- [ ] Fix test-1.py bug and transform print to json
-- [ ] Add more languages
-- [ ] Save index.json to localStorage
-- [ ] Add github link button on header
-- [ ] Make problem view full screen
 - [ ] Think of better way to append user code to default
+- [ ] Implement clues
+- [ ] Add more languages
+- [ ] Migrate code from docs/ to root
