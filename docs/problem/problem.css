@@ -150,6 +150,11 @@ body.problem-ide > site-header .site-header-inner {
   cursor: pointer;
 }
 
+.problem-clues ul {
+  margin-bottom: 0;
+  padding-left: 1.4rem;
+}
+
 .problem-splitter {
   grid-area: splitter;
   position: relative;
@@ -260,15 +265,52 @@ body.problem-ide.problem-resizing * {
 }
 
 .problem-action-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  min-height: 2.2rem;
-  padding: 0.4rem 0.65rem;
+  width: 2.45rem;
+  min-width: 2.45rem;
+  min-height: 2.45rem;
+  padding: 0.55rem;
   border-radius: 0.35rem;
   font-size: 0.82rem;
   line-height: 1;
+}
+
+.problem-action-button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.problem-action-button::after {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 3;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.35rem;
+  color: var(--color-page);
+  background: var(--color-text);
+  content: attr(data-tooltip);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-0.15rem);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.problem-action-button:hover::after,
+.problem-action-button:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .problem-action-button svg {
@@ -290,6 +332,31 @@ body.problem-ide.problem-resizing * {
 .problem-validate-button:hover,
 .problem-validate-button:focus-visible {
   background: var(--color-border);
+}
+
+:root[data-theme="dark"] .problem-action-button {
+  color: var(--color-primary-button-text);
+  background: var(--color-primary-button-background);
+}
+
+:root[data-theme="dark"] .problem-action-button:hover,
+:root[data-theme="dark"] .problem-action-button:focus-visible {
+  background: var(--color-primary-button-hover);
+}
+
+:root[data-theme="dark"] .problem-validate-button {
+  color: #f4fff7;
+  background: #3a493f;
+}
+
+:root[data-theme="dark"] .problem-validate-button:hover,
+:root[data-theme="dark"] .problem-validate-button:focus-visible {
+  background: #4b5d50;
+}
+
+.problem-action-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .problem-code-editor {

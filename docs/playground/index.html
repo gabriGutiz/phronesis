@@ -11,6 +11,7 @@
     <script defer src="../public/vendor/alpinejs/alpine.min.js"></script>
     <script src="../public/vendor/ace/ace.js"></script>
     <script type="module" src="../assets/js/site-header.js"></script>
+    <script type="module" src="../assets/js/ace-editor-settings.js"></script>
     <script type="module" src="./playground.js"></script>
   </head>
   <body>
@@ -45,52 +46,14 @@
             <option value="racket">Racket</option>
           </select>
         </label>
-        <label class="editor-toolbar-control" for="keybinding">
-          <span>Keys</span>
-          <select id="keybinding" name="keybinding">
-            <option value="default" selected>Ace</option>
-            <option value="vscode">VS Code</option>
-            <option value="vim">Vim</option>
-            <option value="sublime">Sublime</option>
-            <option value="emacs">Emacs</option>
-          </select>
-        </label>
-        <label class="editor-toolbar-control" for="editor-theme">
-          <span>Theme</span>
-          <select id="editor-theme" name="editor-theme">
-            <option value="site" selected>Site</option>
-            <option value="tomorrow">Tomorrow</option>
-            <option value="tomorrow_night">Tomorrow Night</option>
-            <option value="tomorrow_night_blue">Tomorrow Night Blue</option>
-            <option value="tomorrow_night_bright">Tomorrow Night Bright</option>
-            <option value="tomorrow_night_eighties">Tomorrow Night Eighties</option>
-            <option value="github">GitHub</option>
-            <option value="github_dark">GitHub Dark</option>
-            <option value="github_light_default">GitHub Light</option>
-            <option value="dracula">Dracula</option>
-            <option value="monokai">Monokai</option>
-            <option value="solarized_light">Solarized Light</option>
-            <option value="solarized_dark">Solarized Dark</option>
-            <option value="twilight">Twilight</option>
-            <option value="xcode">Xcode</option>
-            <option value="chrome">Chrome</option>
-            <option value="gruvbox">Gruvbox</option>
-            <option value="gruvbox_dark_hard">Gruvbox Dark</option>
-            <option value="gruvbox_light_hard">Gruvbox Light</option>
-            <option value="nord_dark">Nord Dark</option>
-            <option value="one_dark">One Dark</option>
-            <option value="textmate">TextMate</option>
-            <option value="cobalt">Cobalt</option>
-            <option value="ambiance">Ambiance</option>
-            <option value="eclipse">Eclipse</option>
-            <option value="clouds">Clouds</option>
-            <option value="chaos">Chaos</option>
-          </select>
-        </label>
+        <button class="button-link playground-run-button" id="run" type="button" aria-label="Run code" data-tooltip="Run code" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z" /></svg>
+          <span>Run code</span>
+        </button>
+        <ace-editor-settings id="editor-settings"></ace-editor-settings>
         <span id="language-status" class="editor-toolbar-status" role="status" aria-live="polite">Loading Python3 runtime…</span>
       </div>
       <div id="code-editor" class="ace-code-editor" aria-label="Code editor"></div>
-      <button class="button-link" id="run" type="button">Run code</button>
       <h2>Output</h2>
       <pre id="output" aria-live="polite">Select Run to execute your code.</pre>
     </main>

@@ -1,46 +1,29 @@
 import { languages, loadExecutor } from "./executors/index.js";
+import {
+    getAceKeybinding,
+    getAceTheme,
+    readEditorPreferences,
+    saveEditorPreferences,
+} from "../assets/js/ace-editor-preferences.js";
 
 const languageSelect = document.querySelector("#language");
 const languageStatus = document.querySelector("#language-status");
-const keybindingSelect = document.querySelector("#keybinding");
-const themeSelect = document.querySelector("#editor-theme");
+const editorSettings = document.querySelector("#editor-settings");
 const editorContainer = document.querySelector("#code-editor");
 const runButton = document.querySelector("#run");
 const output = document.querySelector("#output");
-const preferencesStorageKey = "phronesis-playground-preferences";
-
-function readPreferences() {
-    try {
-        const preferences = JSON.parse(localStorage.getItem(preferencesStorageKey));
-        return preferences && typeof preferences === "object" ? preferences : {};
-    } catch {
-        return {};
-    }
-}
-
-function restoreSelectValue(select, value) {
-    if (typeof value === "string" && [...select.options].some((option) => option.value === value)) {
-        select.value = value;
-    }
-}
 
 function savePreferences() {
-    try {
-        localStorage.setItem(preferencesStorageKey, JSON.stringify({
-            language: languageSelect.value,
-            keybinding: keybindingSelect.value,
-            editorTheme: themeSelect.value,
-            code: editor?.getValue() ?? "",
-        }));
-    } catch {
-        // The current settings still work for this page if storage is unavailable.
-    }
+    saveEditorPreferences({
+        language: languageSelect.value,
+        code: editor?.getValue() ?? "",
+    });
 }
 
-const savedPreferences = readPreferences();
-restoreSelectValue(languageSelect, savedPreferences.language);
-restoreSelectValue(keybindingSelect, savedPreferences.keybinding);
-restoreSelectValue(themeSelect, savedPreferences.editorTheme);
+const savedPreferences = readEditorPreferences();
+if (typeof savedPreferences.language === "string" && [...languageSelect.options].some((option) => option.value === savedPreferences.language)) {
+    languageSelect.value = savedPreferences.language;
+}
 
 const aceModeByLanguage = {
     cpp: "c_cpp",
@@ -64,28 +47,6 @@ const aceModeByLanguage = {
     racket: "scheme",
 };
 
-const aceKeybindingById = {
-    default: null,
-    vscode: "ace/keyboard/vscode",
-    vim: "ace/keyboard/vim",
-    sublime: "ace/keyboard/sublime",
-    emacs: "ace/keyboard/emacs",
-};
-
-function getSelectedAceTheme() {
-    if (themeSelect.value === "site") {
-        return document.documentElement.dataset.theme === "dark"
-            ? "ace/theme/tomorrow_night"
-            : "ace/theme/tomorrow";
-    }
-
-    return `ace/theme/${themeSelect.value}`;
-}
-
-function applyKeybinding() {
-    editor.setKeyboardHandler(aceKeybindingById[keybindingSelect.value] ?? null);
-}
-
 function initializeAceEditor() {
     if (!window.ace) {
         return undefined;
@@ -96,10 +57,11 @@ function initializeAceEditor() {
     window.ace.config.set("workerPath", aceBase);
 
     const editor = window.ace.edit(editorContainer);
-    editor.setTheme(getSelectedAceTheme());
+    const preferences = editorSettings.preferences ?? {};
+    editor.setTheme(getAceTheme(preferences.editorTheme || "site"));
     editor.session.setMode("ace/mode/python");
     editor.session.setUseWorker(false);
-    editor.setKeyboardHandler(aceKeybindingById[keybindingSelect.value] ?? null);
+    editor.setKeyboardHandler(getAceKeybinding(preferences.keybinding || "default"));
     editor.setOptions({
         fontSize: "15px",
         highlightActiveLine: true,
@@ -203,22 +165,13 @@ languageSelect.addEventListener("change", () => {
     selectLanguage();
 });
 
-themeSelect.addEventListener("change", () => {
-    savePreferences();
-    editor?.setTheme(getSelectedAceTheme());
-});
-
-keybindingSelect.addEventListener("change", () => {
-    savePreferences();
-    if (editor) {
-        applyKeybinding();
-    }
+editorSettings.addEventListener("ace-editor-preferences-change", (event) => {
+    editor?.setTheme(getAceTheme(event.detail.editorTheme));
+    editor?.setKeyboardHandler(getAceKeybinding(event.detail.keybinding));
 });
 
 document.addEventListener("phronesis-theme-change", () => {
-    if (themeSelect.value === "site") {
-        editor?.setTheme(getSelectedAceTheme());
-    }
+    if (editorSettings.preferences?.editorTheme === "site") editor?.setTheme(getAceTheme("site"));
 });
 
 runButton.addEventListener("click", async () => {

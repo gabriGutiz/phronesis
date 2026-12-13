@@ -21,12 +21,10 @@
       <p class="lead">Find a coding problem by topic or programming language.</p>
 
       <section class="problem-filters" aria-label="Filter problems">
-        <label class="problem-filter" for="tag-filter">
-          Tag
-          <select id="tag-filter" name="tag">
-            <option value="">All tags</option>
-          </select>
-        </label>
+        <fieldset class="problem-tag-filter">
+          <legend>Tags</legend>
+          <ul class="problem-tags problem-tag-options" id="tag-filter" aria-label="Filter by tag"></ul>
+        </fieldset>
         <label class="problem-filter" for="language-filter">
           Language
           <select id="language-filter" name="language">

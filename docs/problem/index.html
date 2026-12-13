@@ -11,6 +11,7 @@
     <script defer src="../public/vendor/alpinejs/alpine.min.js"></script>
     <script src="../public/vendor/ace/ace.js"></script>
     <script type="module" src="../assets/js/site-header.js"></script>
+    <script type="module" src="../assets/js/ace-editor-settings.js"></script>
     <script type="module" src="./problem.js"></script>
   </head>
   <body class="problem-ide">
@@ -35,7 +36,7 @@
           <div class="problem-statement" id="problem-statement"></div>
           <details class="problem-clues">
             <summary>Clues</summary>
-            <p>Clues will be available here.</p>
+            <div id="problem-clues-content"></div>
           </details>
         </section>
 
@@ -47,13 +48,14 @@
               <label for="problem-language">Language</label>
               <select id="problem-language" name="language" disabled></select>
             </div>
+            <ace-editor-settings id="problem-editor-settings"></ace-editor-settings>
             <span id="runtime-status" role="status" aria-live="polite">Preparing editor…</span>
             <div class="problem-actions" role="group" aria-label="Run and submit solution">
-              <button class="button-link problem-action-button" id="run-tests" type="button" aria-label="Run tests" title="Run tests" disabled>
+              <button class="button-link problem-action-button" id="run-tests" type="button" aria-label="Run tests" data-tooltip="Run tests" disabled>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z" /></svg>
                 <span>Run tests</span>
               </button>
-              <button class="button-link problem-action-button problem-validate-button" id="validate-solution" type="button" aria-label="Submit solution" title="Submit solution" disabled>
+              <button class="button-link problem-action-button problem-validate-button" id="validate-solution" type="button" aria-label="Submit solution" data-tooltip="Submit solution" disabled>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" /></svg>
                 <span>Submit</span>
               </button>

@@ -1,4 +1,9 @@
 import { getProblemDirectoryUrl } from "../assets/js/problem-catalog.js";
+import {
+    getAceKeybinding,
+    getAceTheme,
+} from "../assets/js/ace-editor-preferences.js";
+import "../assets/js/ace-editor-settings.js";
 import { languages, loadExecutor } from "../playground/executors/index.js";
 
 const problemId = new URLSearchParams(window.location.search).get("id");
@@ -8,7 +13,9 @@ const statusElement = document.querySelector("#problem-status");
 const errorElement = document.querySelector("#problem-error");
 const workspaceElement = document.querySelector("#problem-workspace");
 const statementElement = document.querySelector("#problem-statement");
+const cluesContent = document.querySelector("#problem-clues-content");
 const languageSelect = document.querySelector("#problem-language");
+const editorSettings = document.querySelector("#problem-editor-settings");
 const runtimeStatus = document.querySelector("#runtime-status");
 const editorContainer = document.querySelector("#problem-editor");
 const runTestsButton = document.querySelector("#run-tests");
@@ -287,6 +294,28 @@ function renderMarkdown(markdown) {
     return fragment;
 }
 
+function renderClues(clues) {
+    const entries = Array.isArray(clues) ? clues : typeof clues === "string" ? [clues] : [];
+    const texts = entries
+        .map((entry) => typeof entry === "string" ? entry : entry?.clue)
+        .filter((clue) => typeof clue === "string" && clue.trim());
+
+    if (texts.length === 0) {
+        const emptyState = document.createElement("p");
+        emptyState.textContent = "No clues are available for this problem yet.";
+        cluesContent.replaceChildren(emptyState);
+        return;
+    }
+
+    const list = document.createElement("ul");
+    for (const text of texts) {
+        const item = document.createElement("li");
+        item.textContent = text;
+        list.append(item);
+    }
+    cluesContent.replaceChildren(list);
+}
+
 function setPageError(error) {
     workspaceElement.hidden = true;
     viewTabs.hidden = true;
@@ -308,11 +337,9 @@ function initializeAce(code) {
     const instance = window.ace.edit(editorContainer);
     instance.session.setMode("ace/mode/python");
     instance.session.setUseWorker(false);
-    instance.setTheme(
-        document.documentElement.dataset.theme === "dark"
-            ? "ace/theme/tomorrow_night"
-            : "ace/theme/tomorrow",
-    );
+    const preferences = editorSettings.preferences ?? {};
+    instance.setTheme(getAceTheme(preferences.editorTheme || "site"));
+    instance.setKeyboardHandler(getAceKeybinding(preferences.keybinding || "default"));
     instance.setOptions({
         fontSize: "15px",
         highlightActiveLine: true,
@@ -596,6 +623,7 @@ async function initializeProblem() {
     document.title = `${title} — Phronesis`;
     titleElement.textContent = title;
     statementElement.replaceChildren(renderMarkdown(markdown));
+    renderClues(metadata.clues);
     workspaceElement.hidden = false;
     workspaceElement.setAttribute("aria-busy", "true");
     viewTabs.hidden = false;
@@ -610,24 +638,25 @@ async function initializeProblem() {
         availableLanguages.find(({ id }) => id === "python3") ?? availableLanguages[0];
     languageSelect.value = selected.id;
     languageSelect.disabled = false;
-    await selectLanguage(selected.id);
-    languageSelect.addEventListener("change", () => selectLanguage(languageSelect.value));
     statusElement.textContent = "";
     statusElement.hidden = true;
     workspaceElement.setAttribute("aria-busy", "false");
+    await selectLanguage(selected.id);
+    languageSelect.addEventListener("change", () => selectLanguage(languageSelect.value));
 }
 
 runTestsButton.addEventListener("click", runTests);
 validateButton.addEventListener("click", runValidation);
 
 document.addEventListener("phronesis-theme-change", () => {
-    if (editor) {
-        editor.setTheme(
-            document.documentElement.dataset.theme === "dark"
-                ? "ace/theme/tomorrow_night"
-                : "ace/theme/tomorrow",
-        );
+    if (editor && editorSettings.preferences?.editorTheme === "site") {
+        editor.setTheme(getAceTheme("site"));
     }
+});
+
+editorSettings.addEventListener("ace-editor-preferences-change", (event) => {
+    editor?.setKeyboardHandler(getAceKeybinding(event.detail.keybinding));
+    editor?.setTheme(getAceTheme(event.detail.editorTheme));
 });
 
 initializeProblem().catch(setPageError);

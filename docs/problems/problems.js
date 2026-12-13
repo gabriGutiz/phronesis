@@ -23,6 +23,21 @@ function appendOptions(select, options) {
     }
 }
 
+function appendTagOptions(container, tags) {
+    for (const tag of tags) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        item.className = "problem-tag problem-tag-filter-item";
+        button.className = "problem-tag-filter-button";
+        button.type = "button";
+        button.dataset.tag = tag;
+        button.textContent = tag;
+        button.setAttribute("aria-pressed", "false");
+        item.append(button);
+        container.append(item);
+    }
+}
+
 function createProblemLink(problem) {
     const link = document.createElement("a");
     link.textContent = problem.name || "Untitled problem";
@@ -74,8 +89,10 @@ function renderProblem(problem) {
 }
 
 function render() {
+    const selectedTags = [...tagFilter.querySelectorAll('button[aria-pressed="true"]')]
+        .map((button) => button.dataset.tag);
     const filteredProblems = searchProblems(problems, {
-        tag: tagFilter.value,
+        tags: selectedTags,
         language: languageFilter.value,
     });
 
@@ -86,13 +103,23 @@ function render() {
     emptyState.hidden = filteredProblems.length !== 0;
 }
 
-tagFilter.addEventListener("change", render);
+tagFilter.addEventListener("click", (event) => {
+    const button = event.target instanceof Element
+        ? event.target.closest("button[data-tag]")
+        : null;
+    if (!button || !tagFilter.contains(button)) return;
+
+    const selected = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(selected));
+    button.closest(".problem-tag-filter-item").classList.toggle("is-selected", selected);
+    render();
+});
 languageFilter.addEventListener("change", render);
 
 try {
     problems = await loadProblems();
     const filters = getProblemFilters(problems);
-    appendOptions(tagFilter, filters.tags);
+    appendTagOptions(tagFilter, filters.tags);
     appendOptions(languageFilter, filters.languages);
     render();
 } catch (error) {

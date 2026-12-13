@@ -15,6 +15,9 @@
   --color-accent: #2d6a4f;
   --color-accent-hover: #20543d;
   --color-button-text: #fff;
+  --color-primary-button-background: #2d6a4f;
+  --color-primary-button-hover: #20543d;
+  --color-primary-button-text: #fff;
   --color-editor-gutter: #f0f2ef;
   --color-focus-ring: rgb(45 106 79 / 18%);
   --content-width: 80rem;
@@ -31,7 +34,10 @@
   --color-control-border: #48574c;
   --color-accent: #89d9a7;
   --color-accent-hover: #337b50;
-  --color-button-text: #f5fff7;
+  --color-button-text: #11251a;
+  --color-primary-button-background: #276340;
+  --color-primary-button-hover: #34784f;
+  --color-primary-button-text: #fff;
   --color-editor-gutter: #202923;
   --color-focus-ring: rgb(137 217 167 / 25%);
 }
@@ -76,7 +82,7 @@ a {
 .site-header-tools {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0rem;
 }
 
 .site-brand {
@@ -107,6 +113,10 @@ a {
   .site-nav {
     display: flex !important;
   }
+
+  .github-link {
+    margin-left: 0.9rem;
+  }
 }
 
 .menu-toggle,
@@ -127,6 +137,52 @@ a {
   height: 2.4rem;
   place-items: center;
   padding: 0.45rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--color-accent);
+  background: transparent;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.github-link {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.github-link:hover,
+.github-link:focus-visible {
+  color: var(--color-accent);
+}
+
+.github-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  background: transparent;
+}
+
+.github-link svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .theme-icon {
@@ -192,8 +248,8 @@ h1 span {
   padding: 0.7rem 1rem;
   border: 0;
   border-radius: 0.45rem;
-  color: var(--color-button-text);
-  background: var(--color-accent);
+  color: var(--color-primary-button-text);
+  background: var(--color-primary-button-background);
   font: inherit;
   font-weight: 650;
   text-decoration: none;
@@ -202,7 +258,7 @@ h1 span {
 
 .button-link:hover,
 .button-link:focus-visible {
-  background: var(--color-accent-hover);
+  background: var(--color-primary-button-hover);
 }
 
 .button-link:disabled {
@@ -233,8 +289,12 @@ h1 span {
     order: 2;
   }
 
-  .site-nav {
+  .github-link {
     order: 3;
+  }
+
+  .site-nav {
+    order: 4;
     flex-basis: 100%;
     align-items: flex-start;
     flex-direction: column;

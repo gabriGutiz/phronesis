@@ -10,6 +10,74 @@
   background: var(--color-surface);
 }
 
+.problem-tag-filter {
+  flex: 1 1 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.problem-tag-filter legend {
+  margin-bottom: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.problem-tag-options {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.1rem 0.65rem;
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+}
+
+.problem-tag-options > li {
+  flex: 0 0 auto;
+}
+
+.problem-tag-filter-item {
+  padding: 0;
+}
+
+.problem-tag-filter-button {
+  display: block;
+  appearance: none;
+  padding: 0.2rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.problem-tag-filter-button:hover,
+.problem-tag-filter-button:focus-visible {
+  color: var(--color-text);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.problem-tag-filter-item.is-selected .problem-tag-filter-button:hover,
+.problem-tag-filter-item.is-selected .problem-tag-filter-button:focus-visible {
+  color: inherit;
+}
+
+.problem-tag-filter-item.is-selected {
+  border-color: var(--color-accent);
+  color: var(--color-button-text);
+  background: var(--color-accent);
+}
+
+:root[data-theme="dark"] .problem-tag-filter-item.is-selected {
+  color: #11251a;
+  background: var(--color-accent);
+}
+
 .problem-filter {
   display: grid;
   flex: 1 1 12rem;

@@ -6,8 +6,6 @@ A client-side only free learn-by-doing coding platform.
 
 The site content is in the folder [docs/](./docs), *Github does not allow using any folder to serve the site besides root and docs*.
 
-The playground language adapters are in `docs/playground/executors/`. Each adapter exports `loadRuntime()` and `execute(code)`. Python3 uses Pyodide; Python (unversioned) and the other languages currently show an unavailable message until their runtimes are added.
-
 ## ToDos
 
 - [x] Remember users preferences on editor (theme and keybindings and language) - local storage
@@ -15,17 +13,23 @@ The playground language adapters are in `docs/playground/executors/`. Each adapt
 - [x] Add Problems page for ./docs/public/problems
 - [x] Make problem view full screen
 - [x] Fix test-1.py bug and transform print to json
-- [ ] Add github link button on header
+- [x] Add GitHub link icon on header
 - [ ] Save index.json to localStorage
-- [ ] Button colors in dark mode is too bright
-- [ ] Run and validate buttons on problem page must be only icons (on hover show action)
-- [ ] Theme and keybindings are not changeable in problem page
-- [ ] On playground page, make code area a little smaller
-- [ ] On playground page, make run button to be an icon and on top of code editor
+- [x] Improve primary button contrast in dark mode
+- [x] Make Run tests and Submit icon-only buttons with action labels on hover/focus
+- [x] Add theme and keybinding controls to the problem editor
+- [x] Make the Playground code area a little smaller
+- [x] Put the icon-only Run button above the Playground code editor
+- [ ] Make font size adjustable in code editor and playground
+- [x] Make GitHub, theme, and editor-settings icons borderless
+- [ ] Add expected output for showing to user on problem page
+- [ ] Parse the execution output better when json is returned but with error
+- [x] Make the editor-settings button recognizable as a gear and larger
 
 - [ ] Add chapters with multiple problems about a topic - like: write you own string.h in C.
-- [ ] Add search by tags - how client side will know existing tags
+- [x] Add tag filtering using tags from the loaded client-side catalog
 - [ ] Think of better way to append user code to default
-- [ ] Implement clues
+- [x] Implement clues from problem metadata
 - [ ] Add more languages
 - [ ] Migrate code from docs/ to root
+- [ ] Add a way to export and import solutions??

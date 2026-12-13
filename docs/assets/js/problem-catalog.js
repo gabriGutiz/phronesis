@@ -90,17 +90,22 @@ export function getProblemFilters(problems) {
     };
 }
 
-export function searchProblems(problems, { tag = "", language = "" } = {}) {
-    const normalizedTag = tag.trim().toLowerCase();
+export function searchProblems(problems, { tags = [], language = "" } = {}) {
+    const normalizedTags = new Set(
+        (Array.isArray(tags) ? tags : [])
+            .filter((tag) => typeof tag === "string")
+            .map((tag) => tag.trim().toLowerCase())
+            .filter(Boolean),
+    );
     const normalizedLanguage = language.trim().toLowerCase();
 
     return problems.filter((problem) => {
         const matchesTag =
-            !normalizedTag ||
+            normalizedTags.size === 0 ||
             problem.tags.some(
                 (problemTag) =>
                     typeof problemTag === "string" &&
-                    problemTag.trim().toLowerCase() === normalizedTag,
+                    normalizedTags.has(problemTag.trim().toLowerCase()),
             );
         const matchesLanguage =
             !normalizedLanguage ||

@@ -68,6 +68,75 @@
   text-align: right;
 }
 
+.playground-run-button {
+  position: relative;
+  display: inline-grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: 0.6rem;
+}
+
+.playground-run-button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.playground-run-button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.playground-run-button::after {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 2;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.35rem;
+  color: var(--color-page);
+  background: var(--color-text);
+  content: attr(data-tooltip);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-0.15rem);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.playground-run-button:hover::after,
+.playground-run-button:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.playground-run-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .playground-run-button {
+  color: var(--color-primary-button-text);
+  background: var(--color-primary-button-background);
+}
+
+:root[data-theme="dark"] .playground-run-button:hover,
+:root[data-theme="dark"] .playground-run-button:focus-visible {
+  background: var(--color-primary-button-hover);
+}
+
 .runtime-status {
   min-height: 1.5em;
   margin: 0.25rem 0 1rem;
@@ -91,9 +160,9 @@
 
 .playground-page .ace-code-editor {
   width: 100%;
-  height: min(42rem, 72vh);
-  min-height: 20rem;
-  max-height: 72vh;
+  height: min(36rem, 62vh);
+  min-height: 16rem;
+  max-height: 62vh;
   margin: 0 0 1rem;
   overflow: hidden;
   overscroll-behavior: contain;
