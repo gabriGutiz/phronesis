@@ -1,0 +1,4 @@
+.home-page {
+  min-height: 70vh;
+  padding-top: clamp(4rem, 12vh, 8rem);
+}
