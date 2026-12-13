@@ -33,3 +33,4 @@ The site content is in the root of this project, *Github does not allow using an
 - [ ] Add more languages
 - [ ] Migrate code from docs/ to root
 - [ ] Add a way to export and import solutions??
+- [ ] Add support for images in PROBLEM.md
