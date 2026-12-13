@@ -1,0 +1,20 @@
+{
+    "id": "add-two-numbers",
+    "name": "2. Add Two Numbers",
+    "difficulty": "Easy",
+    "tags": [ "Principal", "Linked List", "Math", "Recursion" ],
+    "clues": [ { "id": 1, "clue": "Instructions..." } ],
+    "code": {
+        "c": {
+            "startCode": "/c/start.c",
+            "tests": [ "/c/test-1.c" ],
+            "problemValidation": [ "/c/test-1.c", "/c/val-1.c" ]
+        },
+        "python3": {
+            "startCode": "/python3/start.py",
+            "replaceToken": "#**#",
+            "tests": [ "/python3/test-1.py" ],
+            "problemValidation": [ "/python3/test-1.py", "/python3/val-1.py" ]
+        }
+    }
+}

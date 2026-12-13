@@ -1,6 +1,10 @@
 const problemIndexUrl = new URL("../../public/index.json", import.meta.url);
 const allLanguagesNote = "empty list means all";
 
+export function getProblemDirectoryUrl(problemId) {
+    return `/public/problems/${encodeURIComponent(problemId)}`;
+}
+
 export function getProblemPath(folderId) {
     if (
         typeof folderId !== "string" ||

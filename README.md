@@ -15,3 +15,10 @@ The playground language adapters are in `docs/playground/executors/`. Each adapt
 - [x] Add Problems page for ./docs/public/problems
 - [ ] Add chapters with multiple problems about a topic - like: write you own string.h in C.
 - [ ] Add search by tags - how client side will know existing tags
+- [ ] Implement clues
+- [ ] Fix test-1.py bug and transform print to json
+- [ ] Add more languages
+- [ ] Save index.json to localStorage
+- [ ] Add github link button on header
+- [ ] Make problem view full screen
+- [ ] Think of better way to append user code to default

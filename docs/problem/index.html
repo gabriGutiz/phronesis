@@ -3,24 +3,72 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Selected Phronesis coding problem.">
+    <meta name="description" content="Read a coding problem, write a solution, and run tests.">
     <title>Problem — Phronesis</title>
     <script src="../assets/js/theme-init.js"></script>
-    <link rel="stylesheet" href="../assets/css/site.css?v=problems-1">
+    <link rel="stylesheet" href="../assets/css/site.css?v=problems-2">
     <script defer src="../public/vendor/alpinejs/alpine.min.js"></script>
+    <script src="../public/vendor/ace/ace.js"></script>
     <script type="module" src="../assets/js/site-header.js"></script>
     <script type="module" src="./problem.js"></script>
   </head>
-  <body>
+  <body class="problem-ide">
     <site-header></site-header>
 
-    <main class="page-content">
-      <p class="eyebrow">Problem</p>
-      <h1>Problem</h1>
-      <p class="lead">Requested problem path:</p>
-      <p><code class="problem-path" id="problem-path"></code></p>
-      <p id="missing-problem-path" hidden>No problem path was provided.</p>
-      <p><a href="../problems/">Back to problems</a></p>
+    <main class="page-content problem-page">
+      <p class="problem-page-status" id="problem-status" role="status" aria-live="polite">Loading problem…</p>
+      <p class="problem-page-error" id="problem-error" role="alert" hidden></p>
+
+      <nav class="problem-view-tabs" id="problem-view-tabs" role="tablist" aria-label="Problem workspace" hidden>
+        <button type="button" role="tab" id="problem-tab-statement" data-problem-tab="statement" aria-controls="problem-panel-statement" aria-selected="false">Statement</button>
+        <button type="button" role="tab" id="problem-tab-editor" data-problem-tab="editor" aria-controls="problem-panel-editor" aria-selected="false">Editor</button>
+        <button type="button" role="tab" id="problem-tab-results" data-problem-tab="results" aria-controls="problem-panel-results" aria-selected="false">Tests</button>
+      </nav>
+
+      <div class="problem-workspace" id="problem-workspace" aria-busy="true" hidden>
+        <section class="problem-panel problem-statement-panel" id="problem-panel-statement" role="tabpanel" tabindex="0" aria-label="Problem statement" aria-labelledby="problem-tab-statement">
+          <div class="problem-statement-heading">
+            <h1 id="problem-title">Loading problem…</h1>
+            <a href="../problems/">Back to problems</a>
+          </div>
+          <div class="problem-statement" id="problem-statement"></div>
+          <details class="problem-clues">
+            <summary>Clues</summary>
+            <p>Clues will be available here.</p>
+          </details>
+        </section>
+
+        <div class="problem-splitter" id="problem-splitter" role="separator" aria-label="Resize statement panel" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="55" aria-valuenow="35"></div>
+
+        <section class="problem-panel problem-editor-panel" id="problem-panel-editor" role="tabpanel" tabindex="0" aria-label="Solution editor" aria-labelledby="problem-tab-editor">
+          <div class="problem-editor-toolbar">
+            <div class="problem-language-control">
+              <label for="problem-language">Language</label>
+              <select id="problem-language" name="language" disabled></select>
+            </div>
+            <span id="runtime-status" role="status" aria-live="polite">Preparing editor…</span>
+            <div class="problem-actions" role="group" aria-label="Run and submit solution">
+              <button class="button-link problem-action-button" id="run-tests" type="button" aria-label="Run tests" title="Run tests" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z" /></svg>
+                <span>Run tests</span>
+              </button>
+              <button class="button-link problem-action-button problem-validate-button" id="validate-solution" type="button" aria-label="Submit solution" title="Submit solution" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6" /></svg>
+                <span>Submit</span>
+              </button>
+            </div>
+          </div>
+          <div id="problem-editor" class="problem-code-editor" aria-label="Solution code editor"></div>
+        </section>
+
+        <section class="problem-panel problem-results-panel" id="problem-panel-results" role="tabpanel" tabindex="0" aria-label="Test cases and outputs" aria-labelledby="problem-tab-results">
+          <h2>Test cases</h2>
+          <p id="test-status" role="status" aria-live="polite">Run tests to see results.</p>
+          <div class="problem-test-results" id="test-results"></div>
+          <p class="problem-validation-result" id="validation-result" role="status" aria-live="polite" hidden></p>
+        </section>
+      </div>
+
     </main>
   </body>
 </html>

@@ -1,2 +1,10 @@
-{
-}
+[
+    {
+        "id": "add-two-numbers",
+        "name": "2. Add Two Numbers",
+        "difficulty": "Easy",
+        "availableLanguages": [ "C", "Python3", "empty list means all" ],
+        "tags": [ "Principal", "Linked List", "Math", "Recursion" ],
+        "path": "./problems/add-two-numbers"
+    }
+]
