@@ -172,7 +172,7 @@ a {
 h1 {
   max-width: 16ch;
   margin: 0;
-  font-size: clamp(2.25rem, 7vw, 4rem);
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
   line-height: 1.12;
 }
 
