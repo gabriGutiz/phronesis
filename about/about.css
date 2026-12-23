@@ -1,1 +1,7 @@
-/* About page-specific styles can be added here. */
+.page-content > p {
+  max-width: 42rem;
+}
+
+.page-content > p.lead {
+  margin-bottom: 1.5rem;
+}

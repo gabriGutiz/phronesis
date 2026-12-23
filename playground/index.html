@@ -18,40 +18,24 @@
     <site-header></site-header>
 
     <main class="page-content playground-page">
-      <p class="eyebrow">Playground</p>
       <h1>Write and run code.</h1>
       <div class="editor-toolbar" role="group" aria-label="Editor preferences">
-        <span class="editor-toolbar-title">Code</span>
-        <label class="editor-toolbar-control" for="language">
-          <span>Language</span>
-          <select id="language" name="language">
-            <option value="cpp">C++</option>
-            <option value="java">Java</option>
-            <option value="python3" selected>Python3</option>
-            <option value="python">Python</option>
-            <option value="javascript">JavaScript</option>
-            <option value="typescript">TypeScript</option>
-            <option value="csharp">C#</option>
-            <option value="c">C</option>
-            <option value="go">Go</option>
-            <option value="kotlin">Kotlin</option>
-            <option value="swift">Swift</option>
-            <option value="rust">Rust</option>
-            <option value="ruby">Ruby</option>
-            <option value="php">PHP</option>
-            <option value="dart">Dart</option>
-            <option value="scala">Scala</option>
-            <option value="elixir">Elixir</option>
-            <option value="erlang">Erlang</option>
-            <option value="racket">Racket</option>
-          </select>
-        </label>
-        <button class="button-link playground-run-button" id="run" type="button" aria-label="Run code" data-tooltip="Run code" disabled>
+        <div class="filter-select editor-language-select" data-filter-select data-placeholder="Python3">
+          <button class="filter-select-trigger" id="playground-language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="playground-language-menu" aria-labelledby="playground-language-label playground-language-value">
+            <span class="filter-select-prefix" id="playground-language-label">Language</span>
+            <span class="filter-select-value" id="playground-language-value">Python3</span>
+            <span class="filter-select-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+            </span>
+          </button>
+          <ul class="filter-select-menu" id="playground-language-menu" role="listbox" aria-label="Language" hidden></ul>
+        </div>
+        <ace-editor-settings id="editor-settings"></ace-editor-settings>
+        <span id="language-status" class="editor-toolbar-status" role="status" aria-live="polite">Loading Python3 runtime…</span>
+        <button class="button-link playground-run-button" id="run" type="button" aria-label="Run code (Ctrl+Enter)" aria-keyshortcuts="Control+Enter Meta+Enter" data-tooltip="Run code (Ctrl+Enter)" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z" /></svg>
           <span>Run code</span>
         </button>
-        <ace-editor-settings id="editor-settings"></ace-editor-settings>
-        <span id="language-status" class="editor-toolbar-status" role="status" aria-live="polite">Loading Python3 runtime…</span>
       </div>
       <div id="code-editor" class="ace-code-editor" aria-label="Code editor"></div>
       <h2>Output</h2>

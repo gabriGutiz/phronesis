@@ -44,14 +44,20 @@
 
         <section class="problem-panel problem-editor-panel" id="problem-panel-editor" role="tabpanel" tabindex="0" aria-label="Solution editor" aria-labelledby="problem-tab-editor">
           <div class="problem-editor-toolbar">
-            <div class="problem-language-control">
-              <label for="problem-language">Language</label>
-              <select id="problem-language" name="language" disabled></select>
+            <div class="filter-select problem-language-select" data-filter-select data-placeholder="Python3">
+              <button class="filter-select-trigger" id="problem-language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="problem-language-menu" aria-labelledby="problem-language-label problem-language-value" disabled>
+                <span class="filter-select-prefix" id="problem-language-label">Language</span>
+                <span class="filter-select-value" id="problem-language-value">Loading…</span>
+                <span class="filter-select-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+              </button>
+              <ul class="filter-select-menu" id="problem-language-menu" role="listbox" aria-label="Language" hidden></ul>
             </div>
             <ace-editor-settings id="problem-editor-settings"></ace-editor-settings>
             <span id="runtime-status" role="status" aria-live="polite">Preparing editor…</span>
             <div class="problem-actions" role="group" aria-label="Run and submit solution">
-              <button class="button-link problem-action-button" id="run-tests" type="button" aria-label="Run tests" data-tooltip="Run tests" disabled>
+              <button class="button-link problem-action-button" id="run-tests" type="button" aria-label="Run tests (Ctrl+Enter)" aria-keyshortcuts="Control+Enter Meta+Enter" data-tooltip="Run tests (Ctrl+Enter)" disabled>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7z" /></svg>
                 <span>Run tests</span>
               </button>

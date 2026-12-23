@@ -1,4 +1,5 @@
 import { getProblemDirectoryUrl } from "../assets/js/problem-catalog.js";
+import { createFilterSelect } from "../assets/js/filter-select.js";
 import {
     getAceKeybinding,
     getAceTheme,
@@ -14,7 +15,10 @@ const errorElement = document.querySelector("#problem-error");
 const workspaceElement = document.querySelector("#problem-workspace");
 const statementElement = document.querySelector("#problem-statement");
 const cluesContent = document.querySelector("#problem-clues-content");
-const languageSelect = document.querySelector("#problem-language");
+const languageSelect = createFilterSelect(
+    document.querySelector("#problem-language-menu").closest(".filter-select"),
+    { onChange: (languageId) => selectLanguage(languageId) },
+);
 const editorSettings = document.querySelector("#problem-editor-settings");
 const runtimeStatus = document.querySelector("#runtime-status");
 const editorContainer = document.querySelector("#problem-editor");
@@ -362,7 +366,7 @@ function initializeAce(code) {
 function setActionButtonsDisabled(disabled) {
     runTestsButton.disabled = disabled || !runtimeReady;
     validateButton.disabled = disabled || !runtimeReady;
-    languageSelect.disabled = disabled || !runtimeReady;
+    languageSelect.setDisabled(disabled || !runtimeReady);
 }
 
 function displayValue(value) {
@@ -537,6 +541,7 @@ async function runValidation() {
 
 async function loadLanguageOptions(codeByLanguage) {
     const options = [];
+    const dropdownOptions = [];
     for (const languageId of Object.keys(codeByLanguage)) {
         let executor;
         try {
@@ -548,14 +553,15 @@ async function loadLanguageOptions(codeByLanguage) {
         const language = languages.find((entry) => entry.id === languageId);
         const label = language?.label ?? languageId;
         const available = executor?.available === true;
-        const option = document.createElement("option");
-        option.value = languageId;
-        option.textContent = available ? label : `${label} (unavailable)`;
-        option.disabled = !available;
-        languageSelect.append(option);
+        dropdownOptions.push({
+            value: languageId,
+            label: available ? label : `${label} (unavailable)`,
+            disabled: !available,
+        });
         if (available) options.push({ id: languageId, executor });
     }
 
+    languageSelect.setOptions(dropdownOptions);
     return options;
 }
 
@@ -636,17 +642,28 @@ async function initializeProblem() {
 
     const selected =
         availableLanguages.find(({ id }) => id === "python3") ?? availableLanguages[0];
-    languageSelect.value = selected.id;
-    languageSelect.disabled = false;
+    languageSelect.setValue(selected.id);
+    languageSelect.setDisabled(false);
     statusElement.textContent = "";
     statusElement.hidden = true;
     workspaceElement.setAttribute("aria-busy", "false");
     await selectLanguage(selected.id);
-    languageSelect.addEventListener("change", () => selectLanguage(languageSelect.value));
 }
 
 runTestsButton.addEventListener("click", runTests);
 validateButton.addEventListener("click", runValidation);
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+        if (event.isComposing || event.repeat) return;
+        if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key === "Enter") {
+            event.preventDefault();
+            if (!runTestsButton.disabled) runTestsButton.click();
+        }
+    },
+    true,
+);
 
 document.addEventListener("phronesis-theme-change", () => {
     if (editor && editorSettings.preferences?.editorTheme === "site") {

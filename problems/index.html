@@ -16,27 +16,49 @@
     <site-header></site-header>
 
     <main class="page-content problems-page">
-      <p class="eyebrow">Practice</p>
       <h1>Problems</h1>
-      <p class="lead">Find a coding problem by topic or programming language.</p>
 
-      <section class="problem-filters" aria-label="Filter problems">
+      <section class="problem-filters" aria-label="Search and filter problems">
+        <div class="problem-filter-row">
+          <div class="problem-search-field">
+            <label class="visually-hidden" for="problem-search">Search problems</label>
+            <input id="problem-search" name="query" type="search" placeholder="Name, tag, or language" autocomplete="off" spellcheck="false">
+            <svg class="problem-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m16.5 16.5 4.5 4.5" />
+            </svg>
+          </div>
+          <div class="filter-select" data-filter-select data-all-label="All">
+            <button class="filter-select-trigger" id="language-filter-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-filter-menu" aria-labelledby="language-filter-label language-filter-value">
+              <span class="filter-select-prefix" id="language-filter-label">Language</span>
+              <span class="filter-select-value" id="language-filter-value">All</span>
+              <span class="filter-select-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </button>
+            <ul class="filter-select-menu" id="language-filter-menu" role="listbox" aria-label="Filter by language" hidden></ul>
+          </div>
+          <div class="filter-select" data-filter-select data-all-label="All">
+            <button class="filter-select-trigger" id="difficulty-filter-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="difficulty-filter-menu" aria-labelledby="difficulty-filter-label difficulty-filter-value">
+              <span class="filter-select-prefix" id="difficulty-filter-label">Difficulty</span>
+              <span class="filter-select-value" id="difficulty-filter-value">All</span>
+              <span class="filter-select-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </button>
+            <ul class="filter-select-menu" id="difficulty-filter-menu" role="listbox" aria-label="Filter by difficulty" hidden></ul>
+          </div>
+        </div>
         <fieldset class="problem-tag-filter">
-          <legend>Tags</legend>
+          <legend class="visually-hidden">Filter by tag</legend>
           <ul class="problem-tags problem-tag-options" id="tag-filter" aria-label="Filter by tag"></ul>
         </fieldset>
-        <label class="problem-filter" for="language-filter">
-          Language
-          <select id="language-filter" name="language">
-            <option value="">All languages</option>
-          </select>
-        </label>
       </section>
 
-      <p class="problem-results-count" id="problem-results-count" aria-live="polite"></p>
       <p class="problem-error" id="problem-error" role="alert" hidden></p>
       <ul class="problem-list" id="problem-list" aria-label="Coding problems"></ul>
       <p class="problem-empty" id="problem-empty" hidden>No problems match these filters.</p>
+      <p class="problem-results-count" id="problem-results-count" aria-live="polite"></p>
     </main>
   </body>
 </html>

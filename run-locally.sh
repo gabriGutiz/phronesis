@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-python3 -m http.server 8080 --directory
+python3 -m http.server 8080 --directory .

@@ -26,6 +26,7 @@ body.problem-ide > site-header .site-header-inner {
   padding: 0.75rem 1rem 1rem;
   display: flex;
   flex-direction: column;
+  --radius: 0.1rem;
   overflow: hidden;
   line-height: normal;
 }
@@ -40,13 +41,13 @@ body.problem-ide > site-header .site-header-inner {
 .problem-page-error {
   padding: 0.8rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.45rem;
-  color: #a32626;
+  border-radius: var(--radius);
+  color: var(--color-danger);
   background: var(--color-surface);
 }
 
 :root[data-theme="dark"] .problem-page-error {
-  color: #ffaaaa;
+  color: var(--color-danger);
 }
 
 .problem-page-status[hidden],
@@ -75,6 +76,7 @@ body.problem-ide > site-header .site-header-inner {
   grid-template-rows: minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: start;
   column-gap: 0.35rem;
+  row-gap: 0.65rem;
 }
 
 .problem-panel {
@@ -83,8 +85,13 @@ body.problem-ide > site-header .site-header-inner {
   min-height: 0;
   padding: 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.6rem;
+  border-radius: var(--radius);
   background: var(--color-surface);
+}
+
+.problem-panel:focus-visible {
+  outline: none;
+  border-color: var(--color-muted);
 }
 
 .problem-statement-panel,
@@ -121,7 +128,7 @@ body.problem-ide > site-header .site-header-inner {
 
 .problem-statement code {
   padding: 0.1rem 0.3rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius);
   background: var(--color-toolbar);
   font: 0.92em ui-monospace, SFMono-Regular, Consolas, monospace;
 }
@@ -129,7 +136,7 @@ body.problem-ide > site-header .site-header-inner {
 .problem-statement pre {
   overflow: auto;
   padding: 0.9rem;
-  border-radius: 0.45rem;
+  border-radius: var(--radius);
   background: var(--color-toolbar);
 }
 
@@ -145,9 +152,34 @@ body.problem-ide > site-header .site-header-inner {
 }
 
 .problem-clues summary {
-  color: var(--color-accent);
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
   cursor: pointer;
+  list-style: none;
+}
+
+.problem-clues summary::-webkit-details-marker {
+  display: none;
+}
+
+.problem-clues summary::after {
+  color: var(--color-muted);
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.problem-clues[open] summary::after {
+  content: "−";
 }
 
 .problem-clues ul {
@@ -213,7 +245,10 @@ body.problem-ide.problem-resizing * {
   grid-area: editor;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
 }
 
 .problem-editor-toolbar {
@@ -222,28 +257,33 @@ body.problem-ide.problem-resizing * {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 0 0 0.65rem;
-}
-
-.problem-language-control {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.problem-editor-toolbar label {
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.problem-editor-toolbar select {
-  min-height: 2.4rem;
-  padding: 0.4rem 0.65rem;
-  border: 1px solid var(--color-control-border);
-  border-radius: 0.4rem;
-  color: var(--color-text);
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
   background: var(--color-surface);
-  font: inherit;
+}
+
+.problem-language-select {
+  min-width: 9.5rem;
+}
+
+.problem-language-select .filter-select-trigger {
+  gap: 0.75rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0;
+  font-size: 0.85rem;
+}
+
+.problem-language-select .filter-select-prefix {
+  font-size: 0.68rem;
+}
+
+.problem-language-select .filter-select-icon,
+.problem-language-select .filter-select-icon svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 .problem-editor-toolbar [role="status"] {
@@ -269,11 +309,13 @@ body.problem-ide.problem-resizing * {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.45rem;
-  min-width: 2.45rem;
-  min-height: 2.45rem;
-  padding: 0.55rem;
-  border-radius: 0.35rem;
+  width: 2.8rem;
+  min-width: 2.8rem;
+  min-height: 2.8rem;
+  padding: 0.7rem;
+  border-radius: 0;
+  color: var(--color-text);
+  background: transparent;
   font-size: 0.82rem;
   line-height: 1;
 }
@@ -293,7 +335,7 @@ body.problem-ide.problem-resizing * {
   right: 0;
   z-index: 3;
   padding: 0.4rem 0.6rem;
-  border-radius: 0.35rem;
+  border-radius: var(--radius);
   color: var(--color-page);
   background: var(--color-text);
   content: attr(data-tooltip);
@@ -314,8 +356,8 @@ body.problem-ide.problem-resizing * {
 }
 
 .problem-action-button svg {
-  width: 1rem;
-  height: 1rem;
+  width: 1.15rem;
+  height: 1.15rem;
   flex: 0 0 auto;
   fill: none;
   stroke: currentColor;
@@ -324,35 +366,23 @@ body.problem-ide.problem-resizing * {
   stroke-linejoin: round;
 }
 
+.problem-action-button:hover,
+.problem-action-button:focus-visible {
+  color: var(--color-muted);
+  background: transparent;
+}
+
 .problem-validate-button {
   color: var(--color-text);
-  background: var(--color-toolbar);
+  background: transparent;
 }
 
 .problem-validate-button:hover,
 .problem-validate-button:focus-visible {
-  background: var(--color-border);
+  color: var(--color-muted);
+  background: transparent;
 }
 
-:root[data-theme="dark"] .problem-action-button {
-  color: var(--color-primary-button-text);
-  background: var(--color-primary-button-background);
-}
-
-:root[data-theme="dark"] .problem-action-button:hover,
-:root[data-theme="dark"] .problem-action-button:focus-visible {
-  background: var(--color-primary-button-hover);
-}
-
-:root[data-theme="dark"] .problem-validate-button {
-  color: #f4fff7;
-  background: #3a493f;
-}
-
-:root[data-theme="dark"] .problem-validate-button:hover,
-:root[data-theme="dark"] .problem-validate-button:focus-visible {
-  background: #4b5d50;
-}
 
 .problem-action-button:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -366,17 +396,8 @@ body.problem-ide.problem-resizing * {
   min-height: 0;
   max-height: none;
   overflow: hidden;
-  border: 1px solid var(--color-control-border);
-  border-radius: 0.45rem;
-}
-
-.problem-code-editor:focus-within {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px var(--color-focus-ring);
-}
-
-.problem-code-editor .ace_gutter {
-  background: var(--color-editor-gutter);
+  border: 0;
+  border-radius: 0;
 }
 
 .problem-results-panel {
@@ -385,7 +406,11 @@ body.problem-ide.problem-resizing * {
 
 .problem-results-panel h2 {
   margin: 0 0 0.75rem;
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 .problem-results-panel [role="status"] {
@@ -398,15 +423,20 @@ body.problem-ide.problem-resizing * {
 }
 
 .problem-test-result {
-  padding: 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.45rem;
-  background: var(--color-page);
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-code-border);
+  border-radius: 0.15rem;
+  color: var(--color-code-text);
+  background: var(--color-code-surface);
 }
 
 .problem-test-result h3 {
-  margin: 0 0 0.6rem;
-  font-size: 1rem;
+  margin: 0 0 0.55rem;
+  color: var(--color-code-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .problem-json-field {
@@ -416,13 +446,18 @@ body.problem-ide.problem-resizing * {
 .problem-json-field label {
   display: block;
   margin-bottom: 0.2rem;
-  color: var(--color-muted);
-  font-size: 0.82rem;
-  font-weight: 700;
+  color: var(--color-code-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
 }
 
 .problem-json-field p {
   margin: 0;
+  color: var(--color-code-text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
@@ -430,60 +465,55 @@ body.problem-ide.problem-resizing * {
 .problem-test-state {
   display: inline-block;
   margin-left: 0.45rem;
-  padding: 0.12rem 0.45rem;
-  border-radius: 999px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.1rem;
   color: var(--color-muted);
   background: var(--color-toolbar);
-  font-size: 0.75rem;
-  font-weight: 650;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
   vertical-align: middle;
 }
 
-.problem-test-state[data-passed="true"] {
-  color: #20543d;
-  background: #dff2e5;
+.problem-test-result .problem-test-state[data-passed="true"] {
+  color: var(--color-text);
+  background: var(--color-toolbar);
 }
 
-.problem-test-state[data-passed="false"] {
-  color: #8d2424;
-  background: #f8e1e1;
+.problem-test-result .problem-test-state[data-passed="false"] {
+  color: var(--color-danger);
+  background: var(--color-danger-surface);
 }
 
 .problem-test-error {
-  color: #a32626;
+  color: var(--color-danger);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-:root[data-theme="dark"] .problem-test-state[data-passed="true"] {
-  color: #c7f1d3;
-  background: #244a32;
-}
-
-:root[data-theme="dark"] .problem-test-state[data-passed="false"] {
-  color: #ffc2c2;
-  background: #542c2c;
-}
-
-:root[data-theme="dark"] .problem-test-error {
-  color: #ffaaaa;
 }
 
 .problem-validation-result {
   margin: 1rem 0 0;
   padding: 0.8rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.45rem;
-  background: var(--color-toolbar);
-  font-weight: 650;
+  border: 1px solid var(--color-code-border);
+  border-radius: 0.15rem;
+  color: var(--color-code-text);
+  background: var(--color-code-surface);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .problem-validation-result[data-passed="true"] {
-  border-color: #7bb98d;
+  border-color: var(--color-code-muted);
 }
 
 .problem-validation-result[data-passed="false"] {
-  border-color: #d39191;
+  border-color: var(--color-code-error);
+  color: var(--color-code-error);
 }
 
 @media (max-width: 58rem) {
@@ -499,7 +529,7 @@ body.problem-ide.problem-resizing * {
     margin: 0 0 0.5rem;
     padding: 0.25rem;
     border: 1px solid var(--color-border);
-    border-radius: 0.5rem;
+    border-radius: var(--radius);
     background: var(--color-surface);
   }
 
@@ -507,7 +537,7 @@ body.problem-ide.problem-resizing * {
     min-height: 2.4rem;
     padding: 0.4rem 0.55rem;
     border: 0;
-    border-radius: 0.35rem;
+    border-radius: var(--radius);
     color: var(--color-muted);
     background: transparent;
     font: inherit;

@@ -1,1 +1,3 @@
-/* Who am I page-specific styles can be added here. */
+.page-content > p {
+  max-width: 42rem;
+}

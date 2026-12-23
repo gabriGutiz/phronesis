@@ -1,5 +1,13 @@
 [
     {
+        "id": "two-sum",
+        "name": "1. Two Sum",
+        "difficulty": "Easy",
+        "availableLanguages": [ "Python3" ],
+        "tags": [ "Arrays", "Hash Table" ],
+        "path": "./problems/two-sum"
+    },
+    {
         "id": "add-two-numbers",
         "name": "2. Add Two Numbers",
         "difficulty": "Easy",

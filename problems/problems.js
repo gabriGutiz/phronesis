@@ -1,3 +1,4 @@
+import { createFilterSelect } from "../assets/js/filter-select.js";
 import {
     getProblemFilters,
     getProblemPath,
@@ -5,8 +6,8 @@ import {
     searchProblems,
 } from "../assets/js/problem-catalog.js";
 
+const searchInput = document.querySelector("#problem-search");
 const tagFilter = document.querySelector("#tag-filter");
-const languageFilter = document.querySelector("#language-filter");
 const problemList = document.querySelector("#problem-list");
 const resultCount = document.querySelector("#problem-results-count");
 const emptyState = document.querySelector("#problem-empty");
@@ -14,14 +15,14 @@ const errorMessage = document.querySelector("#problem-error");
 const siteBase = new URL("../", import.meta.url);
 let problems = [];
 
-function appendOptions(select, options) {
-    for (const value of options) {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = value;
-        select.append(option);
-    }
-}
+const languageFilter = createFilterSelect(
+    document.querySelector("#language-filter-menu").closest(".filter-select"),
+    { onChange: render },
+);
+const difficultyFilter = createFilterSelect(
+    document.querySelector("#difficulty-filter-menu").closest(".filter-select"),
+    { onChange: render },
+);
 
 function appendTagOptions(container, tags) {
     for (const tag of tags) {
@@ -94,12 +95,14 @@ function render() {
     const filteredProblems = searchProblems(problems, {
         tags: selectedTags,
         language: languageFilter.value,
+        difficulty: difficultyFilter.value,
+        query: searchInput.value,
     });
 
     problemList.replaceChildren(
         ...filteredProblems.map((problem) => renderProblem(problem)),
     );
-    resultCount.textContent = `Showing ${filteredProblems.length} of ${problems.length} problems.`;
+    resultCount.textContent = `${filteredProblems.length} of ${problems.length} problems`;
     emptyState.hidden = filteredProblems.length !== 0;
 }
 
@@ -114,13 +117,14 @@ tagFilter.addEventListener("click", (event) => {
     button.closest(".problem-tag-filter-item").classList.toggle("is-selected", selected);
     render();
 });
-languageFilter.addEventListener("change", render);
+searchInput.addEventListener("input", render);
 
 try {
     problems = await loadProblems();
     const filters = getProblemFilters(problems);
     appendTagOptions(tagFilter, filters.tags);
-    appendOptions(languageFilter, filters.languages);
+    languageFilter.setOptions(filters.languages);
+    difficultyFilter.setOptions(filters.difficulties);
     render();
 } catch (error) {
     resultCount.textContent = "Problems could not be loaded.";

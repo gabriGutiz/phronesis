@@ -1,17 +1,10 @@
 .page-content.playground-page {
-  padding-top: 1rem;
+  --radius: 0.1rem;
+  padding-top: clamp(1.75rem, 4vh, 3rem);
 }
 
-.playground-page select {
-  display: block;
-  width: 100%;
-  margin: 0 0 1rem;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid var(--color-control-border);
-  border-radius: 0.45rem;
-  color: inherit;
-  background: var(--color-surface);
-  font: inherit;
+.playground-page h1 {
+  max-width: 16ch;
 }
 
 .editor-toolbar {
@@ -20,50 +13,42 @@
   flex-wrap: wrap;
   gap: 0.65rem 1rem;
   width: 100%;
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--color-border);
   border-bottom: 0;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background: var(--color-toolbar);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--color-surface);
 }
 
-.editor-toolbar-title {
-  margin-right: 0.25rem;
-  font-size: 0.9rem;
-  font-weight: 700;
+.editor-language-select {
+  min-width: 10rem;
 }
 
-.editor-toolbar-control {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--color-muted);
-  font-size: 0.78rem;
-  font-weight: 650;
-}
-
-.playground-page .editor-toolbar select {
-  width: auto;
-  min-width: 7.5rem;
-  height: 2.2rem;
-  margin: 0;
-  padding: 0.35rem 0.55rem;
-  border-color: var(--color-control-border);
-  background-color: var(--color-surface);
+.editor-language-select .filter-select-trigger {
+  gap: 0.75rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0;
   font-size: 0.85rem;
 }
 
-.playground-page #language {
-  min-width: 9rem;
+.editor-language-select .filter-select-prefix {
+  font-size: 0.68rem;
+}
+
+.editor-language-select .filter-select-icon,
+.editor-language-select .filter-select-icon svg {
+  width: 1rem;
+  height: 1rem;
 }
 
 .editor-toolbar-status {
   min-width: 0;
-  max-width: 19rem;
-  margin: 0 0 0 auto;
+  flex: 1 1 auto;
+  margin: 0;
   color: var(--color-muted);
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   line-height: 1.3;
   text-align: right;
 }
@@ -71,15 +56,24 @@
 .playground-run-button {
   position: relative;
   display: inline-grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.4rem;
+  height: 2.4rem;
   place-items: center;
-  padding: 0.6rem;
+  padding: 0.55rem;
+  border-radius: 0;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.playground-run-button:hover,
+.playground-run-button:focus-visible {
+  color: var(--color-muted);
+  background: transparent;
 }
 
 .playground-run-button svg {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.15rem;
+  height: 1.15rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -102,12 +96,13 @@
   right: 0;
   z-index: 2;
   padding: 0.4rem 0.6rem;
-  border-radius: 0.35rem;
+  border-radius: var(--radius);
   color: var(--color-page);
   background: var(--color-text);
   content: attr(data-tooltip);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
   opacity: 0;
@@ -123,18 +118,8 @@
 }
 
 .playground-run-button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-text);
   outline-offset: 2px;
-}
-
-:root[data-theme="dark"] .playground-run-button {
-  color: var(--color-primary-button-text);
-  background: var(--color-primary-button-background);
-}
-
-:root[data-theme="dark"] .playground-run-button:hover,
-:root[data-theme="dark"] .playground-run-button:focus-visible {
-  background: var(--color-primary-button-hover);
 }
 
 .runtime-status {
@@ -150,12 +135,22 @@
   margin: 0 0 1rem;
   padding: 1rem;
   overflow: auto;
-  border: 1px solid var(--color-control-border);
-  border-radius: 0.45rem;
-  color: var(--color-text);
-  background: var(--color-surface);
-  font: 0.95rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  border: 1px solid var(--color-code-border);
+  border-radius: var(--radius);
+  color: var(--color-code-text);
+  background: var(--color-code-surface);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
   white-space: pre-wrap;
+}
+
+.playground-page h2 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .playground-page .ace-code-editor {
@@ -163,20 +158,11 @@
   height: min(36rem, 62vh);
   min-height: 16rem;
   max-height: 62vh;
-  margin: 0 0 1rem;
+  margin: 0 0 1.5rem;
   overflow: hidden;
   overscroll-behavior: contain;
   border: 1px solid var(--color-control-border);
-  border-radius: 0 0 0.45rem 0.45rem;
-}
-
-.playground-page .ace-code-editor:focus-within {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px var(--color-focus-ring);
-}
-
-.playground-page .ace-code-editor .ace_gutter {
-  background: var(--color-editor-gutter);
+  border-radius: 0 0 var(--radius) var(--radius);
 }
 
 .playground-page h3 {
@@ -187,30 +173,32 @@
 .field-label {
   display: block;
   margin: 1.5rem 0 0.5rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 @media (max-width: 38rem) {
   .editor-toolbar {
-    align-items: stretch;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
   }
 
-  .editor-toolbar-title,
-  .editor-toolbar-status {
-    flex-basis: 100%;
-  }
-
-  .editor-toolbar-control {
+  .editor-language-select {
     flex: 1 1 100%;
-    justify-content: space-between;
+    min-width: 0;
   }
 
-  .playground-page .editor-toolbar select {
-    width: min(70%, 18rem);
+  .editor-toolbar ace-editor-settings {
+    order: 1;
+  }
+
+  .playground-run-button {
+    order: 2;
+    margin-left: auto;
   }
 
   .editor-toolbar-status {
+    flex: 1 1 100%;
+    order: 3;
     margin-left: 0;
     max-width: none;
     text-align: left;

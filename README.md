@@ -31,6 +31,6 @@ The site content is in the root of this project, *Github does not allow using an
 - [ ] Think of better way to append user code to default
 - [x] Implement clues from problem metadata
 - [ ] Add more languages
-- [ ] Migrate code from docs/ to root
+- [x] Migrate code from docs/ to root
 - [ ] Add a way to export and import solutions??
 - [ ] Add support for images in PROBLEM.md

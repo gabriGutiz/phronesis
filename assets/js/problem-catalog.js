@@ -66,6 +66,7 @@ export async function loadProblems() {
 export function getProblemFilters(problems) {
     const tags = new Set();
     const languages = new Set();
+    const difficulties = new Set();
 
     for (const problem of problems) {
         for (const tag of problem.tags) {
@@ -77,6 +78,10 @@ export function getProblemFilters(problems) {
         for (const language of problem.availableLanguages) {
             languages.add(language.trim());
         }
+
+        if (typeof problem.difficulty === "string" && problem.difficulty.trim()) {
+            difficulties.add(problem.difficulty.trim());
+        }
     }
 
     const sortValues = (values) =>
@@ -87,10 +92,11 @@ export function getProblemFilters(problems) {
     return {
         tags: sortValues(tags),
         languages: sortValues(languages),
+        difficulties: sortValues(difficulties),
     };
 }
 
-export function searchProblems(problems, { tags = [], language = "" } = {}) {
+export function searchProblems(problems, { tags = [], language = "", difficulty = "", query = "" } = {}) {
     const normalizedTags = new Set(
         (Array.isArray(tags) ? tags : [])
             .filter((tag) => typeof tag === "string")
@@ -98,8 +104,21 @@ export function searchProblems(problems, { tags = [], language = "" } = {}) {
             .filter(Boolean),
     );
     const normalizedLanguage = language.trim().toLowerCase();
+    const normalizedDifficulty =
+        typeof difficulty === "string" ? difficulty.trim().toLowerCase() : "";
+    const normalizedQuery = typeof query === "string" ? query.trim().toLowerCase() : "";
 
     return problems.filter((problem) => {
+        const searchableText = [
+            problem.name,
+            ...problem.tags,
+            ...problem.availableLanguages,
+            problem.supportsAllLanguages ? "all languages" : "",
+        ]
+            .filter((value) => typeof value === "string")
+            .join(" ")
+            .toLowerCase();
+        const matchesQuery = !normalizedQuery || searchableText.includes(normalizedQuery);
         const matchesTag =
             normalizedTags.size === 0 ||
             problem.tags.some(
@@ -115,6 +134,11 @@ export function searchProblems(problems, { tags = [], language = "" } = {}) {
                     problemLanguage.trim().toLowerCase() === normalizedLanguage,
             );
 
-        return matchesTag && matchesLanguage;
+        const matchesDifficulty =
+            !normalizedDifficulty ||
+            (typeof problem.difficulty === "string" &&
+                problem.difficulty.trim().toLowerCase() === normalizedDifficulty);
+
+        return matchesQuery && matchesTag && matchesLanguage && matchesDifficulty;
     });
 }

@@ -1,0 +1,17 @@
+{
+    "id": "two-sum",
+    "name": "1. Two Sum",
+    "difficulty": "Easy",
+    "tags": [ "Arrays", "Hash Table" ],
+    "clues": [
+        { "id": 1, "clue": "A hash map lets you check whether the complement of the current number has already appeared." }
+    ],
+    "code": {
+        "python3": {
+            "startCode": "/python3/start.py",
+            "replaceToken": "#**#",
+            "tests": [ "/python3/test-1.py", "/python3/test-2.py" ],
+            "problemValidation": [ "/python3/val-1.py", "/python3/val-2.py" ]
+        }
+    }
+}

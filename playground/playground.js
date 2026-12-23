@@ -1,3 +1,4 @@
+import { createFilterSelect } from "../assets/js/filter-select.js";
 import { languages, loadExecutor } from "./executors/index.js";
 import {
     getAceKeybinding,
@@ -6,7 +7,6 @@ import {
     saveEditorPreferences,
 } from "../assets/js/ace-editor-preferences.js";
 
-const languageSelect = document.querySelector("#language");
 const languageStatus = document.querySelector("#language-status");
 const editorSettings = document.querySelector("#editor-settings");
 const editorContainer = document.querySelector("#code-editor");
@@ -21,9 +21,22 @@ function savePreferences() {
 }
 
 const savedPreferences = readEditorPreferences();
-if (typeof savedPreferences.language === "string" && [...languageSelect.options].some((option) => option.value === savedPreferences.language)) {
-    languageSelect.value = savedPreferences.language;
-}
+const savedLanguage =
+    typeof savedPreferences.language === "string" &&
+    languages.some(({ id }) => id === savedPreferences.language)
+        ? savedPreferences.language
+        : "python3";
+const languageSelect = createFilterSelect(
+    document.querySelector("#playground-language-menu").closest(".filter-select"),
+    {
+        onChange: () => {
+            savePreferences();
+            selectLanguage();
+        },
+    },
+);
+languageSelect.setOptions(languages.map(({ id, label }) => ({ value: id, label })));
+languageSelect.setValue(savedLanguage);
 
 const aceModeByLanguage = {
     cpp: "c_cpp",
@@ -160,11 +173,6 @@ async function selectLanguage() {
     }
 }
 
-languageSelect.addEventListener("change", () => {
-    savePreferences();
-    selectLanguage();
-});
-
 editorSettings.addEventListener("ace-editor-preferences-change", (event) => {
     editor?.setTheme(getAceTheme(event.detail.editorTheme));
     editor?.setKeyboardHandler(getAceKeybinding(event.detail.keybinding));
@@ -205,5 +213,17 @@ runButton.addEventListener("click", async () => {
         }
     }
 });
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+        if (event.isComposing || event.repeat) return;
+        if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key === "Enter") {
+            event.preventDefault();
+            if (!runButton.disabled) runButton.click();
+        }
+    },
+    true,
+);
 
 selectLanguage();
